@@ -31,7 +31,8 @@
       <a href="#credits">Credits</a>
       <a href="#gear">Gear</a>
       <a href="#about">Steve</a>
-      <a class="btn btn-sm" href="#book">Book time</a>
+      <a href="#booking">Book</a>
+      <a class="btn btn-sm" href="#booking">Book a session</a>
     </nav>
   </div>
 </header>
@@ -47,7 +48,7 @@
       <h1>The Burn Room</h1>
       <p class="lede">Tracking, mixing, mastering and remote voice-over, start to finish with one engineer who stays with your record until it is done.</p>
       <div class="cta">
-        <a class="btn" href="#book">Book time</a>
+        <a class="btn" href="#booking">Book a session</a>
         <a class="btn btn-ghost" href="#releases">Hear recent work</a>
       </div>
       <ul class="hero-facts">
@@ -200,7 +201,7 @@
         <li>Audio description, audiobooks, narration, commercial and e-learning</li>
         <li>Clean, edited and delivered to spec</li>
       </ul>
-      <a class="btn" href="#book">Book a remote session</a>
+      <a class="btn" href="#booking">Book a remote session</a>
     </div>
     <div class="quotes">
       <blockquote><p>“Stephen is a dream to work with on voiceover projects. He is patient, encouraging and always knows how to get the perfect performance for the project.”</p><cite>Barbara Faison, professional voice actor / meditation guide</cite></blockquote>
@@ -262,11 +263,81 @@
   </div>
 </section>
 
+<!-- BOOK A SESSION (demo) -->
+<section class="section booking" id="booking">
+  <div class="wrap">
+    <div class="bk-head">
+      <div>
+        <p class="eyebrow">Book a session</p>
+        <h2>Pick a time. Lock it in with a deposit.</h2>
+        <p class="bk-sub">Open times come from Steve’s Google Calendar. Pay a deposit to hold your slot, and keep a card on file for the remaining balance.</p>
+      </div>
+      <ol class="bk-steps" aria-label="Booking steps">
+        <li class="on" data-step="1"><span>1</span>Session</li>
+        <li data-step="2"><span>2</span>Time</li>
+        <li data-step="3"><span>3</span>Deposit</li>
+      </ol>
+    </div>
+
+    <div class="bk-grid">
+      <!-- 1. session type -->
+      <div class="bk-panel">
+        <h3 class="bk-title"><span>1</span>Choose a session</h3>
+        <div class="bk-types" role="radiogroup" aria-label="Session type">
+          <button type="button" class="bk-type sel" role="radio" aria-checked="true" data-name="Recording · 2 hours" data-price="120" data-len="2 hours">
+            <span class="bt-name">Recording</span><span class="bt-len">2 hours</span><span class="bt-price">$120</span><span class="bt-rate">$60/hour</span>
+          </button>
+          <button type="button" class="bk-type" role="radio" aria-checked="false" data-name="Recording · 4 hours" data-price="240" data-len="4 hours">
+            <span class="bt-name">Recording</span><span class="bt-len">4 hours</span><span class="bt-price">$240</span><span class="bt-rate">$60/hour</span>
+          </button>
+          <button type="button" class="bk-type" role="radio" aria-checked="false" data-name="Recording · 8 hours" data-price="480" data-len="8 hours">
+            <span class="bt-name">Recording · full day</span><span class="bt-len">8 hours</span><span class="bt-price">$480</span><span class="bt-rate">$60/hour</span>
+          </button>
+          <button type="button" class="bk-type" role="radio" aria-checked="false" data-name="Voice-over · remote (Source Connect)" data-price="" data-len="Remote">
+            <span class="bt-name">Voice-over · remote</span><span class="bt-len">Source Connect</span><span class="bt-price">Quote</span><span class="bt-rate">Deposit to fill in</span>
+          </button>
+        </div>
+        <p class="bk-note"><span class="tfi">To fill in</span> Deposit: 50% of the session price, shown as an example. Mixing ($200–$450/song) and mastering ($75/track) are quoted separately.</p>
+      </div>
+
+      <!-- 2. week view -->
+      <div class="bk-panel bk-cal">
+        <div class="bk-cal-head">
+          <h3 class="bk-title"><span>2</span>Pick a time</h3>
+          <div class="bk-week-nav"><span class="bk-week-label">Week of Dec 14, 2026</span></div>
+        </div>
+        <div class="bk-week" id="bk-week"></div>
+        <p class="bk-legend"><i class="lg-open"></i>Available <i class="lg-taken"></i>Booked <span class="bk-tz">Times in Eastern</span></p>
+      </div>
+
+      <!-- 3. checkout -->
+      <div class="bk-panel bk-checkout">
+        <h3 class="bk-title"><span>3</span>Deposit &amp; checkout</h3>
+        <dl class="bk-sum">
+          <div><dt>Session</dt><dd id="bk-s-session">Recording · 2 hours</dd></div>
+          <div><dt>When</dt><dd id="bk-s-when">Tue, Dec 15 · 2:00 PM</dd></div>
+          <div><dt>Session price</dt><dd id="bk-s-price">$120</dd></div>
+          <div class="bk-dep"><dt>Deposit due today <span class="tfi">50%, to fill in</span></dt><dd id="bk-s-dep">$60</dd></div>
+          <div><dt>Balance after session</dt><dd id="bk-s-bal">$60</dd></div>
+        </dl>
+        <div class="bk-card" aria-hidden="true">
+          <div class="bk-fake"><span>Card number</span><b>•••• •••• •••• ••••</b></div>
+          <div class="bk-fake-row"><div class="bk-fake"><span>Expiry</span><b>MM / YY</b></div><div class="bk-fake"><span>CVC</span><b>•••</b></div></div>
+        </div>
+        <div class="bk-check"><span class="bk-box" aria-hidden="true">✓</span><span>Save card on file for remaining balance and no-show policy</span></div>
+        <p class="bk-policy">Cancellation policy: cancel or reschedule at least 48 hours before your session to keep your deposit. <span class="tfi">Policy to fill in</span></p>
+        <button type="button" class="btn bk-pay" disabled aria-disabled="true">Pay deposit <span id="bk-s-btn">$60</span></button>
+        <p class="bk-demo">Live booking powered by Acuity Scheduling once Steve connects his calendar. This is a preview: no payment is taken.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- BOOK -->
 <section class="section book" id="book">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Book time</p>
+      <p class="eyebrow">Questions</p>
       <h2>Tell us about the record.</h2>
       <p>Send a few details and Steve will reply with availability and a quote.</p>
       <div class="contact">
@@ -305,6 +376,68 @@
   </div>
 </section>
 
+<script>
+(function () {
+  var week = document.getElementById('bk-week');
+  if (!week) return;
+  // Sample availability for the preview only. 0 = booked, 1 = open.
+  var days = [
+    {d:'Mon', n:14, slots:[['11:00 AM',1],['2:00 PM',0],['6:00 PM',1]]},
+    {d:'Tue', n:15, slots:[['11:00 AM',0],['2:00 PM',1],['6:00 PM',1]]},
+    {d:'Wed', n:16, slots:[['11:00 AM',1],['2:00 PM',1],['6:00 PM',0]]},
+    {d:'Thu', n:17, slots:[['11:00 AM',1],['2:00 PM',0],['6:00 PM',1]]},
+    {d:'Fri', n:18, slots:[['11:00 AM',0],['2:00 PM',1],['6:00 PM',1]]},
+    {d:'Sat', n:19, slots:[['12:00 PM',1],['4:00 PM',1],['8:00 PM',0]]},
+    {d:'Sun', n:20, slots:[['12:00 PM',1],['4:00 PM',0],['8:00 PM',1]]}
+  ];
+  var sel = {day:'Tue', n:15, time:'2:00 PM'};
+  days.forEach(function (day) {
+    var col = document.createElement('div');
+    col.className = 'bk-day';
+    col.innerHTML = '<div class="bk-dh"><b>' + day.d + '</b><span>' + day.n + '</span></div>';
+    day.slots.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bk-slot' + (s[1] ? '' : ' taken');
+      b.textContent = s[0];
+      if (!s[1]) { b.disabled = true; b.setAttribute('aria-label', s[0] + ' booked'); }
+      else {
+        if (day.d === sel.day && s[0] === sel.time) b.classList.add('sel');
+        b.addEventListener('click', function () {
+          week.querySelectorAll('.bk-slot.sel').forEach(function (x) { x.classList.remove('sel'); });
+          b.classList.add('sel');
+          sel = {day: day.d, n: day.n, time: s[0]};
+          update();
+        });
+      }
+      col.appendChild(b);
+    });
+    week.appendChild(col);
+  });
+  var type = {name:'Recording · 2 hours', price:120};
+  document.querySelectorAll('.bk-type').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.bk-type').forEach(function (x) { x.classList.remove('sel'); x.setAttribute('aria-checked','false'); });
+      t.classList.add('sel'); t.setAttribute('aria-checked','true');
+      type = {name: t.dataset.name, price: t.dataset.price ? Number(t.dataset.price) : null};
+      update();
+    });
+  });
+  function money(v) { return '$' + v; }
+  function update() {
+    var set = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
+    set('bk-s-session', type.name);
+    set('bk-s-when', sel.day + ', Dec ' + sel.n + ' · ' + sel.time);
+    if (type.price) {
+      var dep = Math.round(type.price / 2);
+      set('bk-s-price', money(type.price)); set('bk-s-dep', money(dep)); set('bk-s-bal', money(type.price - dep)); set('bk-s-btn', money(dep));
+    } else {
+      set('bk-s-price', 'Quote'); set('bk-s-dep', 'To fill in'); set('bk-s-bal', 'To fill in'); set('bk-s-btn', '');
+    }
+  }
+  update();
+})();
+</script>
 </main>
 
 <footer class="footer">
