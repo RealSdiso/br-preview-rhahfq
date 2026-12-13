@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Burn Room — Recording Studio · Wallington, NJ</title>
 <meta name="description" content="The Burn Room is a full-service recording studio in Wallington, NJ. Recording, mixing, mastering, and Source Connect voice-over with engineer Steve Kellner.">
 <meta property="og:title" content="The Burn Room — Recording Studio · Wallington, NJ">
@@ -458,6 +458,48 @@ document.getElementById('inquiry').addEventListener('submit', function (e) {
 document.querySelectorAll('.links a').forEach(function (a) {
   a.addEventListener('click', function () { document.getElementById('menu-toggle').checked = false; });
 });
-<\/script>
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.spotify-wrap');
+  var hero = document.querySelector('.hero');
+  if (!wrap || !hero) return;
+  var frame = wrap.querySelector('iframe.spotify');
+  if (!frame) return;
+  // one iframe only: it is never moved or duplicated, only its container gets a fixed class
+  var ph = document.createElement('div');
+  ph.className = 'sp-ph';
+  ph.innerHTML = '<b>Produced by Steve Kellner</b><span>The playlist is playing in the bar at the bottom of the page.</span>';
+  var dock = document.createElement('div');
+  dock.className = 'sp-dock';
+  var bar = document.createElement('div');
+  bar.className = 'sp-bar';
+  bar.innerHTML = '<span class="sp-label">Now playing from The Burn Room</span><button type="button" class="sp-toggle" aria-expanded="true">Hide</button>';
+  wrap.insertBefore(ph, frame);
+  wrap.insertBefore(dock, frame);
+  dock.appendChild(bar);
+  dock.appendChild(frame);
+  var toggle = bar.querySelector('.sp-toggle');
+  var collapsed = false;
+  var mq = window.matchMedia('(max-width:760px)');
+  function layout() {
+    var past = hero.getBoundingClientRect().bottom <= 80;
+    dock.classList.toggle('is-fixed', past);
+    wrap.classList.toggle('docked', past);
+    dock.classList.toggle('compact', mq.matches);
+    dock.classList.toggle('collapsed', past && collapsed);
+    toggle.textContent = collapsed ? 'Show' : 'Hide';
+    toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    document.body.classList.toggle('has-dock', past);
+    var pad = 0;
+    if (past) pad = dock.getBoundingClientRect().height + (mq.matches ? 8 : 30);
+    document.body.style.setProperty('--dock-pad', pad + 'px');
+  }
+  toggle.addEventListener('click', function () { collapsed = !collapsed; layout(); });
+  window.addEventListener('scroll', layout, {passive:true});
+  window.addEventListener('resize', layout);
+  layout();
+})();
+</script>
 </body>
 </html>

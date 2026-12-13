@@ -261,3 +261,51 @@ textarea{resize:vertical}
   .bk-steps li{font-size:.7rem;padding:.5em .8em .5em .5em}
 }
 @media (max-width:400px){.bk-slot{font-size:.62rem}}
+
+
+/* sticky Spotify player */
+.sp-ph{display:none}
+.sp-dock{display:flex;flex-direction:column;width:100%}
+.sp-bar{display:none}
+.spotify-wrap.docked .sp-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-height:352px;border:1px dashed #2b3443;border-radius:12px;color:var(--mut);text-align:center;padding:1.5rem}
+.sp-ph b{font:700 1.5rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--text)}
+.sp-ph span{font-size:.92rem}
+.sp-dock.is-fixed{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100% - 36px));z-index:60;background:#0d1118f2;border:1px solid #35b0ff55;border-radius:16px;box-shadow:0 18px 50px #000c,0 0 40px #35b0ff1f;backdrop-filter:blur(12px);overflow:hidden}
+.sp-dock.is-fixed .sp-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem .6rem .45rem 1rem}
+.sp-label{display:flex;align-items:center;gap:.6rem;font:600 .78rem/1 'Barlow',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c8d0dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-label::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);flex:none}
+.sp-toggle{flex:none;background:transparent;border:1px solid #3a4556;color:var(--text);border-radius:999px;font:600 .72rem/1 'Barlow',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:.55em .9em;cursor:pointer}
+.sp-toggle:hover{border-color:var(--blue);color:var(--blue)}
+.sp-dock.is-fixed .spotify{height:152px;border-radius:0}
+.sp-dock.is-fixed.compact .spotify{height:80px}
+.sp-dock.is-fixed.collapsed .spotify{height:0!important;visibility:hidden}
+body.has-dock{padding-bottom:var(--dock-pad,0px)}
+.footer{padding-bottom:2.6rem}
+@media (max-width:760px){
+  .sp-dock.is-fixed{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:14px 14px 0 0;border-left:0;border-right:0;border-bottom:0}
+  .sp-dock.is-fixed .sp-bar{padding:.4rem .7rem .4rem .9rem}
+  .sp-label{font-size:.7rem;letter-spacing:.12em}
+}
+
+
+/* iPhone / touch fixes */
+.hero{min-height:100vh;min-height:100dvh}
+.sp-dock.is-fixed .spotify{height:80px}
+.sp-dock.is-fixed{padding-bottom:env(safe-area-inset-bottom,0px)}
+.sp-toggle{min-height:44px;min-width:64px}
+.sp-dock.is-fixed .sp-bar{padding-top:.3rem;padding-bottom:.3rem}
+html{scroll-padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+.burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.brand{min-height:44px}
+.bk-slot{min-height:44px}
+.bk-type{min-height:44px}
+.link{display:inline-block;padding-top:.7em;padding-bottom:.7em;margin-top:-.7em;margin-bottom:-.7em}
+.btn{min-height:44px}
+img{max-width:100%}
+.gallery img,.card img,.hero-photo img,.gear-photo img,.about-photo img,.video-poster img{height:100%}
+@media (max-width:760px){
+  .sp-dock.is-fixed{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+.card img{align-self:flex-start;height:auto}
+
+.spotify-wrap.docked::before{display:none}
