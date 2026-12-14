@@ -321,3 +321,16 @@ img{max-width:100%}
   .strip-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
   .strip-list li{flex:0 0 62%;scroll-snap-align:start}
 }
+
+/* trim 2026-12-14: contact section */
+.contact-sec .contact-in{max-width:860px;text-align:center}
+.contact-lede{color:var(--mut);max-width:38em;margin:0 auto 2rem;font-size:1.1rem}
+.contact-cta{justify-content:center}
+.contact-grid{grid-template-columns:repeat(4,1fr);text-align:left;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+.price h3{margin-bottom:.9rem}
+#yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.contact-grid{grid-template-columns:1fr}}
+
+/* trim: compact Spotify player on phones (full embed clips its title under ~430px) */
+@media (max-width:480px){iframe.spotify{height:152px}}
